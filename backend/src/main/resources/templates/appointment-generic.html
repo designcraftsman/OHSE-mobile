@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notification de rendez-vous</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; margin: 0; padding: 0; background-color: #f8fafc; }
+    .container { max-width: 640px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+    .header { background: #0ea5e9; color: #ffffff; padding: 16px 24px; font-size: 18px; font-weight: 600; }
+    .content { padding: 24px; line-height: 1.6; }
+    .section { margin: 16px 0; }
+    .label { font-weight: 600; color: #374151; }
+    .value { color: #111827; }
+    .muted { color: #6b7280; font-size: 13px; }
+    .footer { padding: 16px 24px; background: #f3f4f6; color: #6b7280; font-size: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 12px; background: #e5f2ff; color: #0c4a6e; border: 1px solid #bfdbfe; }
+    .cta { text-align: center; margin: 24px 0; }
+    .btn { display: inline-block; background: #0ea5e9; color: #ffffff !important; text-decoration: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+    .btn:hover { background: #0284c7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Notification de rendez-vous</div>
+    <div class="content">
+      <p>Bonjour <span th:text="${recipientName}">Collaborateur</span>,</p>
+      <p>
+        Vous recevez cet email concernant votre rendez-vous médical. Retrouvez ci-dessous les informations connues à ce stade.
+      </p>
+
+      <div class="section">
+        <span class="label">Statut:</span>
+        <span class="badge" th:text="${appointment.status}">CONFIRMED</span>
+      </div>
+
+      <div class="section" th:if="${appointment.type != null}">
+        <span class="label">Type:</span>
+        <span class="value" th:text="${appointment.type}">SPONTANEOUS</span>
+      </div>
+
+      <div class="section" th:if="${appointment.visitMode != null}">
+        <span class="label">Mode de visite:</span>
+        <span class="value" th:text="${appointment.visitMode == T(com.oshapp.backend.model.enums.VisitMode).REMOTE ? 'À distance' : 'En présentiel'}"></span>
+      </div>
+
+      <!-- Informations sur l'employé -->
+      <div class="section" th:if="${appointment.employee != null}">
+        <span class="label">Employé concerné:</span>
+        <span class="value">
+          <span th:text="${appointment.employee.firstName + ' ' + appointment.employee.lastName}">Nom Prénom</span>
+          <span th:if="${appointment.employee.user != null and appointment.employee.user.email != null}">
+            (<span th:text="${appointment.employee.user.email}">email@example.com</span>)
+          </span>
+        </span>
+      </div>
+
+      <!-- Personnel médical assigné -->
+      <div class="section" th:if="${appointment.nurse != null}">
+        <span class="label">Infirmier(e) assigné(e):</span>
+        <span class="value">
+          <span th:text="${appointment.nurse.fullName != null ? appointment.nurse.fullName : appointment.nurse.username}">Infirmier</span>
+        </span>
+      </div>
+
+      <div class="section" th:if="${appointment.doctor != null}">
+        <span class="label">Médecin assigné:</span>
+        <span class="value">
+          <span th:text="${appointment.doctor.fullName != null ? appointment.doctor.fullName : appointment.doctor.username}">Médecin</span>
+        </span>
+      </div>
+
+      <!-- Indicateur rendez-vous obligatoire -->
+      <div class="section" th:if="${appointment.obligatory}">
+        <span style="display: inline-block; padding: 4px 12px; background-color: #fee2e2; color: #991b1b; border-radius: 4px; font-weight: 600;">
+          ⚠️ RENDEZ-VOUS OBLIGATOIRE
+        </span>
+      </div>
+
+      <div class="section" th:if="${appointment.scheduledTime != null}">
+        <span class="label">Date/heure planifiée:</span>
+        <span class="value" th:text="${#temporals.format(appointment.scheduledTime, 'dd/MM/yyyy HH:mm')}">01/01/2025 14:00</span>
+      </div>
+
+      <div class="section" th:if="${appointment.scheduledTime == null and appointment.proposedDate != null}">
+        <span class="label">Créneau proposé:</span>
+        <span class="value" th:text="${#temporals.format(appointment.proposedDate, 'dd/MM/yyyy HH:mm')}">02/01/2025 09:00</span>
+      </div>
+
+      <div class="section" th:if="${appointment.scheduledTime == null and appointment.proposedDate == null and appointment.requestedDateEmployee != null}">
+        <span class="label">Date souhaitée:</span>
+        <span class="value" th:text="${#temporals.format(appointment.requestedDateEmployee, 'dd/MM/yyyy HH:mm')}">03/01/2025 10:00</span>
+      </div>
+
+      <div class="section" th:if="${appointment.motif != null and appointment.motif != ''}">
+        <span class="label">Motif:</span>
+        <span class="value" th:text="${appointment.motif}">Motif</span>
+      </div>
+
+      <div class="section" th:if="${appointment.notes != null and appointment.notes != ''}">
+        <span class="label">Notes:</span>
+        <span class="value" th:text="${appointment.notes}">Notes</span>
+      </div>
+
+      <div class="section" th:if="${appointment.rescheduleReason != null and appointment.rescheduleReason != ''}">
+        <span class="label">Motif de report:</span>
+        <span class="value" th:text="${appointment.rescheduleReason}">Report pour indisponibilité</span>
+      </div>
+
+      <div class="section" th:if="${appointment.cancellationReason != null and appointment.cancellationReason != ''}">
+        <span class="label">Motif d'annulation:</span>
+        <span class="value" th:text="${appointment.cancellationReason}">Annulation</span>
+      </div>
+
+      <div class="cta" th:if="${actionUrl != null}">
+        <a class="btn" th:href="${actionUrl}" th:text="${actionLabel != null ? actionLabel : 'Ouvrir l\'application'}">Ouvrir l'application</a>
+      </div>
+
+      <p class="muted">
+        Cet email est généré automatiquement. Merci de ne pas y répondre. Pour toute question ou modification, veuillez utiliser l'application OSHapp.
+      </p>
+    </div>
+    <div class="footer">
+      OSHapp &mdash; Service de Santé au Travail
+    </div>
+  </div>
+</body>
+</html>

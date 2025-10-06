@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code d'activation - OHSE CAPITAL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            color: #d32f2f;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .activation-code {
+            background-color: #f8f9fa;
+            border: 2px dashed #d32f2f;
+            padding: 20px;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d32f2f;
+            letter-spacing: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏢 OHSE CAPITAL</div>
+            <h1 style="color: #d32f2f; margin: 0;">Code d'activation de votre compte</h1>
+        </div>
+        
+        <p>Bonjour,</p>
+        
+        <p>Votre compte a été créé avec succès sur la plateforme OHSE CAPITAL. Pour activer votre compte et accéder à votre dashboard, veuillez utiliser le code d'activation ci-dessous :</p>
+        
+        <div class="activation-code">
+            <p style="margin: 0 0 10px 0; font-weight: bold;">Votre code d'activation :</p>
+            <div class="code" th:text="${token}">123456</div>
+        </div>
+        
+        <p>Saisissez ce code dans l'application pour activer votre compte et accéder à votre espace personnel.</p>
+        
+        <div class="warning">
+            <strong>⚠️ Important :</strong>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>Ce code est valide pendant <strong>15 minutes</strong></li>
+                <li>Ne partagez jamais ce code avec d'autres personnes</li>
+                <li>Si vous n'avez pas demandé cette activation, ignorez cet email</li>
+            </ul>
+        </div>
+        
+        <p>Si vous rencontrez des difficultés, contactez l'équipe support.</p>
+        
+        <p>Cordialement,<br>
+        <strong>L'équipe OHSE CAPITAL</strong></p>
+        
+        <div class="footer">
+            <p>OHSE CAPITAL - Get corporate well being</p>
+            <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+        </div>
+    </div>
+</body>
+</html>

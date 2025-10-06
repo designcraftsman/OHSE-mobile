@@ -1,0 +1,355 @@
+# # ============================================================
+# # Configuration commune (tous profils)
+# # ============================================================
+# spring:
+#   application:
+#     name: oshapp-backend
+#   profiles:
+#     active: local
+
+# app:
+#   jwtSecret: OGFhZDE2ZTE4YjA2ZTE3MWRmZTQ4Y2QxZGRiMzY4YmM0NzE1ODg1N2Y4ZGI3Y2YyM2E0YjU0YjQ5YjM3YmE4Yw==
+#   jwtExpirationInMs: 86400000
+
+# ============================================================
+# Profil LOCAL
+# ============================================================
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:postgresql://localhost:5432/oshapp
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: gourri.abdellatif@gmail.com
+    password: your-app-password
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.1.111:8080/realms/oshapp
+
+server:
+  address: 0.0.0.0
+  port: 8082
+
+keycloak:
+  auth-server-url: http://192.168.1.111:8080
+  realm: oshapp
+  client-id: oshapp-backend
+  client-secret: a8jP4kXYvjxzfZn9K9XB7CPQMVHsNwBZ
+
+app:
+  minio:
+    url: ${MINIO_URL:http://localhost:9000}
+    accessKey: ${MINIO_ACCESS_KEY:minioadmin}
+    secretKey: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:medical-docs}
+
+# # ============================================================
+# # Profil PRODUCTION
+# # ============================================================
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: prod
+#   datasource:
+#     url: ${PROD_DB_URL}
+#     username: ${PROD_DB_USER}
+#     password: ${PROD_DB_PASSWORD}
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       ddl-auto: validate
+#     show-sql: false
+#     properties:
+#       hibernate:
+#         dialect: org.hibernate.dialect.PostgreSQLDialect
+#   security:
+#     oauth2:
+#       resourceserver:
+#         jwt:
+#           issuer-uri: http://keycloak:8080/realms/oshapp
+
+# server:
+#   address: 0.0.0.0
+#   port: ${PORT:8080}
+
+# keycloak:
+#   auth-server-url: http://keycloak:8080
+#   realm: oshapp
+#   client-id: oshapp-backend
+#   client-secret: ${KEYCLOAK_CLIENT_SECRET}
+
+# # ============================================================
+# # Profil DOCKER
+# # ============================================================
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: docker
+#   datasource:
+#     url: jdbc:postgresql://app-db:5432/oshapp
+#     username: oshapp
+#     password: oshapp
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       ddl-auto: update
+#     show-sql: true
+#     properties:
+#       hibernate:
+#         format_sql: true
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
+#   mail:
+#     host: smtp.mock.local
+#     port: 1025
+#     username: dummy
+#     password: dummy
+#     properties:
+#       mail.smtp:
+#         auth: false
+#         starttls.enable: false
+#   security:
+#     oauth2:
+#       resourceserver:
+#         jwt:
+#           issuer-uri: http://keycloak:8080/realms/oshapp
+
+# server:
+#   address: 0.0.0.0
+#   port: 8080
+
+# keycloak:
+#   auth-server-url: http://keycloak:8080
+#   realm: oshapp
+#   client-id: oshapp-backend
+#   client-secret: a8jP4kXYvjxzfZn9K9XB7CPQMVHsNwBZ
+
+
+
+# # ===================================================================
+# # COMMON APPLICATION CONFIGURATION
+# # ===================================================================
+# spring:
+#   application:
+#     name: oshapp-backend
+#   profiles:
+#     # Active le profil 'local' par défaut pour le développement
+#     active: local
+
+# # ===================================================================
+# # JWT & SECURITY CONFIGURATION (SHARED ACROSS PROFILES)
+# # ===================================================================
+# app:
+#   # Clé secrète pour la signature des tokens JWT (doit correspondre à @Value dans JwtTokenProvider)
+#   jwtSecret: OGFhZDE2ZTE4YjA2ZTE3MWRmZTQ4Y2QxZGRiMzY4YmM0NzE1ODg1N2Y4ZGI3Y2YyM2E0YjU0YjQ5YjM3YmE4Yw==
+#   # Durée de validité du token en millisecondes (24 heures)
+#   jwtExpirationInMs: 86400000
+
+# # ===================================================================
+# # PROFILE-SPECIFIC CONFIGURATIONS
+# # ===================================================================
+
+# ---
+# # Configuration pour l'environnement de développement local
+# spring:
+#   config:
+#     activate:
+#       on-profile: local
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/oshapp_db
+#     username: admin
+#     password: password
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       # 'create-drop' détruit et recrée le schéma à chaque redémarrage. Idéal pour le dev local.
+#       ddl-auto: create-drop
+#     # Affiche les requêtes SQL générées par Hibernate dans la console
+#     show-sql: true
+#     properties:
+#       hibernate:
+#         format_sql: true
+#         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+#   mail:
+#     host: smtp.gmail.com
+#     port: 587
+#     username: your-email@gmail.com
+#     password: your-app-password
+#     properties:
+#       mail.smtp:
+#         auth: true
+#         starttls:
+#           enable: true
+
+# server:
+#   port: 8082
+
+# ---
+# # Configuration pour l'environnement de production
+# spring:
+#   config:
+#     activate:
+#       on-profile: prod
+#   datasource:
+#     # Utilise des variables d'environnement pour les informations sensibles en production
+#     url: ${PROD_DB_URL}
+#     username: ${PROD_DB_USER}
+#     password: ${PROD_DB_PASSWORD}
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       # 'validate' vérifie que le schéma de la base de données correspond aux entités
+#       ddl-auto: validate
+#     # Ne pas afficher les requêtes SQL en production
+#     show-sql: false
+#     properties:
+#       hibernate:
+#         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# server:
+#   # Le port est défini par une variable d'environnement en production (ex: Heroku, AWS)
+#   port: ${PORT:8080}
+#   security:
+#     jwt:
+#       # IMPORTANT: This key is Base64-encoded and meets the HS512 security requirements.
+#       secret-key: VGhpc0lzVGhlTmV3T3NoYXBwU2VjcmV0S2V5Rm9ySldUVG9rZW5HZW5lcmF0aW9uV2l0aE1pbmltdW01MTJCaXRzU2VjdXJpdHk=
+#       expiration: 86400000 # 24 hours
+
+#     oauth2:
+#       resourceserver:
+#         jwt:
+#           issuer-uri: http://localhost:8080/realms/oshapp
+#   mail:
+#     host: smtp.mock.local
+#     port: 1025
+#     username: dummy
+#     password: dummy
+#     properties:
+#       mail:
+#         smtp:
+#           auth: false
+#           starttls:
+#             enable: false
+
+# logging:
+#   level:
+#     org.springframework.security: INFO
+
+# springdoc:
+#   api-docs:
+#     path: /api-docs
+#   swagger-ui:
+#     path: /swagger-ui.html
+
+# keycloak:
+#   auth-server-url: http://localhost:8080
+#   realm: oshapp
+#   client-id: oshapp-backend
+#   client-secret: a8jP4kXYvjxzfZn9K9XB7CPQMVHsNwBZ
+
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: local
+
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/oshapp
+#     username: oshapp
+#     password: oshapp
+#     driver-class-name: org.postgresql.Driver
+#   security:
+#     oauth2:
+#       resourceserver:
+#         jwt:
+#           issuer-uri: http://localhost:8080/realms/oshapp
+
+# keycloak:
+#   auth-server-url: http://localhost:8080
+#   realm: oshapp
+#   client-id: oshapp-backend
+#   client-secret: a8jP4kXYvjxzfZn9K9XB7CPQMVHsNwBZ
+
+# ---
+# spring:
+#   config:
+#     activate:
+#       on-profile: docker
+#   datasource:
+#     url: jdbc:postgresql://app-db:5432/oshapp
+#     username: oshapp
+#     password: oshapp
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       ddl-auto: update
+#     show-sql: true
+#     properties:
+#       hibernate.format_sql: true
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
+#     open-in-view: false
+#   security:
+#     oauth2:
+#       resourceserver:
+#         jwt:
+#           issuer-uri: http://keycloak:8080/realms/oshapp
+#   mail:
+#     host: smtp.mock.local
+#     port: 1025
+#     username: dummy
+#     password: dummy
+#     properties:
+#       mail:
+#         smtp:
+#           auth: false
+#           starttls:
+#             enable: false
+
+# server:
+#   port: 8080
+#   ssl:
+#     enabled: false
+
+# logging:
+#   level:
+#     org.springframework.security: INFO
+
+# springdoc:
+#   api-docs:
+#     path: /api-docs
+#   swagger-ui:
+#     path: /swagger-ui.html
+
+# app:
+#   jwt:
+#     secret: ThisIsTheNewOshappSecretKeyForJWTTokenGenerationWithMinimum512BitsSecurity
+#     expirationMs: 86400000
+
+# jwt:
+#   auth:
+#     converter:
+#       principle-attribute: preferred_username
+#       resource-id: oshapp-backend
